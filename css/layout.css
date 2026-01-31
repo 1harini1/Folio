@@ -1,0 +1,192 @@
+/* =========================
+   GLOBAL LAYOUT
+   ========================= */
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 24px 96px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* =========================
+   TOP BAR
+   ========================= */
+
+.top-bar {
+  background-color: var(--bg-main); /* Shell */
+  border-bottom: 1px solid var(--border-soft);
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.logo-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+
+/* =========================
+   TOP NAV
+   ========================= */
+
+.top-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
+  letter-spacing: 0.4px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  color: var(--accent); /* Viridian */
+  border-color: var(--accent);
+}
+
+/* =========================
+   PAGE HEADERS
+   ========================= */
+
+.page-header {
+  margin: 44px 0 36px;
+}
+
+.page-header h1 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+}
+
+.page-header.center {
+  text-align: center;
+}
+
+/* =========================
+   STATS (READING VIEW)
+   ========================= */
+
+.reading-stats {
+  display: flex;
+  gap: 28px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.reading-stats .stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =========================
+   SECTION HEADERS
+   ========================= */
+
+.section-header {
+  margin-top: 56px;
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+/* =========================
+   EMPTY STATES
+   ========================= */
+
+.empty-state {
+  margin-top: 96px;
+}
+
+/* =========================
+   SEARCH BAR LAYOUT
+   ========================= */
+
+.search-bar {
+  align-items: center;
+}
+
+/* =========================
+   FOOTER SPACING
+   ========================= */
+
+main {
+  min-height: calc(100vh - 96px);
+}
+
+.nav-link.active {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+/* =========================
+   MOBILE NAV FIX
+   ========================= */
+/* =========================
+   MOBILE TOP BAR & NAV
+   ========================= */
+@media (max-width: 768px) {
+
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 20px;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .top-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .nav-link {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.85rem;
+  }
+}
+
+
+
+

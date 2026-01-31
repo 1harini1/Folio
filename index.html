@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadDaily</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/calendar.css" />
+  <link rel="stylesheet" href="css/books.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="top-bar">
+   <div class="logo">
+  <img src="assets/logo.png" alt="logo" class="logo-icon" />
+  <span class="logo-text">ReadDaily</span>
+</div>
+
+
+
+    <nav class="top-nav">
+      <button class="nav-link active" data-view="reading-view">Reading</button>
+      <button class="nav-link" data-view="later-view">Later</button>
+      <button class="nav-link" data-view="finished-view">Finished</button>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- ================= READING VIEW ================= -->
+    <section id="reading-view" class="view active">
+
+      <!-- STATS -->
+      <div class="reading-stats">
+        <div class="stat">
+          🌱 <span id="streak-count">0</span> 
+        </div>
+        <div class="stat">
+         📖 <span id="year-count">0</span>
+
+        </div>
+      </div>
+
+      <!-- CALENDAR CARD -->
+      <section class="card calendar-card">
+        <div class="card-header between">
+          <h2>Reading Calendar</h2>
+          <div class="calendar-nav">
+            <button id="prev-month">‹</button>
+            <span id="calendar-month">January 2026</span>
+            <button id="next-month">›</button>
+          </div>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span>
+          <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid">
+          <!-- Days injected by JS -->
+        </div>
+
+        <div class="calendar-legend">
+          <span><i class="legend read"></i> Read</span>
+          <span><i class="legend today"></i> Today</span>
+          
+        </div>
+      </section>
+
+      <!-- CURRENTLY READING -->
+      <section class="section-header between">
+        <div>
+          <h2>Currently Reading</h2>
+          
+        </div>
+        <button id="start-new-book-btn" class="primary-btn">
+  ＋ Start New Book
+</button>
+
+      </section>
+
+
+      <div id="currently-reading-list" class="book-grid">
+
+        <!-- Active books -->
+      </div>
+
+    </section>
+
+    <!-- ================= LATER / TO READ ================= -->
+    <section id="later-view" class="view">
+
+      <section class="page-header between">
+        <div>
+          <h1>To Be Read</h1>
+        </div>
+        <button id="add-book-btn" class="primary-btn">
+  ＋ Add Book
+</button>
+
+      </section>
+
+      <!-- STATS -->
+      <div class="stats-grid single">
+  <div class="stat-card">
+    <span class="stat-number" id="queue-count">0</span>
+    <span class="stat-label">Books in Queue</span>
+  </div>
+</div>
+
+
+      <!-- SEARCH -->
+      <div class="search-bar">
+  <input
+  type="text"
+  id="to-read-search"
+  placeholder="Search by title or author..."
+/>
+
+</div>
+
+
+      <h3 class="section-title">
+        Your TBR List
+        
+      </h3>
+
+      <div id="to-read-list" class="book-grid">
+        <!-- To-read cards -->
+      </div>
+
+    </section>
+
+    <!-- ================= FINISHED ================= -->
+    <section id="finished-view" class="view">
+
+      <section class="page-header center">
+        <h1>Completed Library</h1>
+      </section>
+
+      <!-- STATS -->
+      <div class="stats-grid single">
+  <div class="stat-card">
+    <span class="stat-number" id="total-completed">0</span>
+    <span class="stat-label">Completed</span>
+  </div>
+</div>
+
+
+      <!-- SEARCH -->
+      <div class="search-bar">
+  <input
+  type="text"
+  id="to-read-search"
+  placeholder="Search by title or author..."
+/>
+
+      </div>
+
+
+      <div class="table-wrapper">
+  <table class="books-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Started</th>
+        <th>Finished</th>
+        <th>Rating</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody id="completed-table-body">
+      <!-- rows injected by JS -->
+    </tbody>
+  </table>
+</div>
+
+
+    </section>
+
+  </main>
+
+  <!-- MARK READING MODAL -->
+<div id="note-modal" class="modal hidden">
+  <div class="modal-box">
+
+    <div class="modal-header between">
+      <h3>Mark Today's Reading</h3>
+      <button id="close-note" class="text-btn">✕</button>
+    </div>
+
+    <label>
+      Select Book
+      <select id="note-book">
+        <option value="">Choose a book...</option>
+      </select>
+    </label>
+
+    <label>
+      Quick Insight (Optional)
+      <textarea
+        id="note-text"
+        placeholder="What did you learn or enjoy today?"
+      ></textarea>
+    </label>
+
+    <div class="modal-actions">
+      <button id="cancel-note" class="outline-btn">Cancel</button>
+      <button id="save-note" class="primary-btn">Mark Complete</button>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- COMPLETE MODAL -->
+  <!-- COMPLETE BOOK MODAL -->
+<div id="complete-modal" class="modal hidden">
+  <div class="modal-box large">
+
+    <div class="modal-header between">
+      <h3>Complete Book</h3>
+      <button class="text-btn">✕</button>
+    </div>
+
+    <!-- Book preview -->
+    <div class="book-preview">
+      <img
+       id="complete-book-cover"
+        class="book-cover-img"
+        alt="Book cover"
+      />
+
+      <div>
+       <h4 id="complete-book-title"></h4>
+        <p id="complete-book-author"></p>
+      </div>
+    </div>
+
+
+    <!-- Rating -->
+    <div class="rating-section">
+  <label>Rate Your Experience *</label>
+
+  <div id="star-rating" class="star-rating">
+    <span data-value="1">★</span>
+    <span data-value="2">★</span>
+    <span data-value="3">★</span>
+    <span data-value="4">★</span>
+    <span data-value="5">★</span>
+  </div>
+
+  <!-- hidden input to store value -->
+  <input type="hidden" id="rating-value" />
+</div>
+
+
+    <!-- End date -->
+    <label>
+      End Date
+      <input type="date" />
+    </label>
+
+    <!-- Reflection -->
+    <label>
+      Final Reflection (Optional)
+      <textarea
+        placeholder="What did you take away from this book?"
+      ></textarea>
+    </label>
+
+    <div class="modal-actions">
+      <button class="primary-btn">Save</button>
+      <button class="text-btn">Cancel</button>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- ADD BOOK MODAL -->
+<div id="add-book-modal" class="modal hidden">
+  <div class="modal-box">
+
+    <div class="modal-header between">
+      <h3>Add Book to Queue</h3>
+      <button id="close-add-book" class="text-btn">✕</button>
+    </div>
+
+    <label>
+      Book Title *
+      <input type="text" id="add-book-title" placeholder="Enter book title" />
+    </label>
+
+    <label>
+      Author *
+      <input type="text" id="add-book-author" placeholder="Enter author name" />
+    </label>
+    <label>
+  Cover Image URL (Optional)
+  <input
+    type="text"
+    id="add-book-cover"
+    placeholder="Paste image URL"
+  />
+</label>
+
+
+    <div class="modal-actions">
+      <button id="cancel-add-book" class="outline-btn">Cancel</button>
+      <button id="save-add-book" class="primary-btn">Add to Queue</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- START READING MODAL -->
+<div id="start-reading-modal" class="modal hidden">
+  <div class="modal-box">
+
+    <div class="modal-header between">
+      <h3>Start Reading</h3>
+      <button id="close-start-reading" class="text-btn">✕</button>
+    </div>
+
+    <p>Select a book from your reading queue</p>
+
+    <div id="start-reading-list"></div>
+
+    <div class="modal-actions">
+      <button id="cancel-start-reading" class="outline-btn">Cancel</button>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- JS -->
+  <script type="module" src="js/app.js"></script>
+
+  <!-- CONFIRM DELETE MODAL -->
+<div id="confirm-delete-modal" class="modal hidden">
+  <div class="modal-box">
+
+    <div class="modal-header between">
+      <h3>Delete Book</h3>
+      <button id="close-confirm-delete" class="text-btn">✕</button>
+    </div>
+
+    <p>Are you sure you want to delete this book?</p>
+
+    <div class="modal-actions">
+      <button id="cancel-confirm-delete" class="outline-btn">Cancel</button>
+      <button id="confirm-delete" class="primary-btn">Yes, Delete</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- VIEW NOTES MODAL -->
+<div id="view-notes-modal" class="modal hidden">
+  <div class="modal-box large">
+
+    <div class="modal-header between">
+      <h3>Book Notes</h3>
+      <button id="close-view-notes" class="text-btn">✕</button>
+    </div>
+
+    <table class="notes-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody id="notes-table-body">
+        <!-- notes injected -->
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+
+
+</body>
+</html>
