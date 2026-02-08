@@ -149,9 +149,17 @@
     <!-- ================= FINISHED ================= -->
     <section id="finished-view" class="view">
 
-      <section class="page-header center">
-        <h1>Completed Library</h1>
-      </section>
+      <section class="page-header between">
+  <h1>Completed Library</h1>
+
+  <button
+    id="add-completed-btn"
+    class="primary-btn small-btn"
+  >
+    ＋ Add Book
+  </button>
+</section>
+
 
       <!-- STATS -->
       <div class="stats-grid single">
@@ -233,6 +241,7 @@
   <!-- COMPLETE BOOK MODAL -->
 <div id="complete-modal" class="modal hidden">
   <div class="modal-box large">
+    
 
     <div class="modal-header between">
       <h3>Complete Book</h3>
@@ -286,11 +295,13 @@
     </label>
 
     <div class="modal-actions">
-      <button class="primary-btn">Save</button>
+      <button id="complete-save-btn" class="primary-btn">Save</button>
+
       <button class="text-btn">Cancel</button>
     </div>
 
   </div>
+</div>
 </div>
 
 
@@ -396,7 +407,68 @@
 
   </div>
 </div>
+<!-- ADD COMPLETED BOOK MODAL -->
+<div id="add-completed-modal" class="modal hidden">
+  <div class="modal-box large">
 
+    <div class="modal-header between">
+      <h3>Add Completed Book</h3>
+      <button id="close-add-completed" class="text-btn">✕</button>
+    </div>
+
+    <label>
+      Book Title *
+      <input id="completed-title" type="text" />
+    </label>
+
+    <label>
+      Author *
+      <input id="completed-author" type="text" />
+    </label>
+
+    <label>
+      Cover Image URL
+      <input id="completed-cover" type="text" />
+    </label>
+
+    <label>
+      Start Date
+      <input id="completed-start" type="date" />
+    </label>
+
+    <label>
+      End Date
+      <input id="completed-end" type="date" />
+    </label>
+
+    <div class="rating-section">
+      <label>Rating</label>
+      <div id="completed-star-rating" class="star-rating">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+      <input type="hidden" id="completed-rating" />
+    </div>
+
+    <label>
+      Notes / Reflection
+      <textarea id="completed-notes"></textarea>
+    </label>
+
+    <div class="modal-actions">
+      <button id="cancel-add-completed" class="outline-btn">
+        Cancel
+      </button>
+      <button id="save-add-completed" class="primary-btn">
+        Save Book
+      </button>
+    </div>
+
+  </div>
+</div>
 
 
 </body>

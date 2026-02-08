@@ -19,13 +19,14 @@
 
 .modal-box {
   background-color: var(--bg-card);
-  width: 100%;
-  max-width: 440px;
-  padding: 32px;
-  border-radius: 20px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
-  animation: modalFade 0.25s ease-out;
+  width: 92%;
+  max-width: 360px;  
+  padding: 20px;     
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+   overflow: hidden; 
 }
+
 
 .modal-box.large {
   max-width: 560px;
@@ -163,5 +164,41 @@
   object-fit: cover;
   border-radius: 8px;
   background-color: #e5e5e5;
+
 }
+
+@media (max-width: 480px) {
+  .modal-box,
+  .modal-box.large {
+    max-width: 92%;
+    padding: 16px;
+  }
+}
+
+
+.modal-box label {
+  margin-bottom: 8px;
+}
+
+.modal-actions {
+  margin-top: 14px;
+}
+.modal-box {
+  background-color: var(--bg-card);
+  width: 90%;
+  max-width: 340px;   /* 👈 smaller & clean */
+  padding: 18px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-box.large {
+  max-width: 420px;
+}
+
+
+
+
 

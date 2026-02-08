@@ -335,6 +335,9 @@ function deleteBook(bookId) {
 }
 
 function openCompleteModal(bookId) {
+  
+  
+
   const modal = document.getElementById("complete-modal");
   const coverEl = document.getElementById("complete-book-cover");
 
@@ -342,35 +345,22 @@ function openCompleteModal(bookId) {
   const book = books.find(b => b.id === bookId);
   if (!book) return;
 
-  // 👇 TEMP: expose for debugging
-  window.__currentBook = book;
+  // ✅ REQUIRED for save
+  modal.dataset.bookId = bookId;
 
   document.getElementById("complete-book-title").textContent = book.title;
   document.getElementById("complete-book-author").textContent = book.author;
 
-  coverEl.src =
-    book.cover && book.cover.trim()
-      ? book.cover
-      : "https://via.placeholder.com/120x180?text=Book";
+  coverEl.src = book.cover?.trim()
+    ? book.cover
+    : FALLBACK_COVER;
+
 
   modal.classList.remove("hidden");
 }
 
 
 
-
-
-document.querySelectorAll("#star-rating span").forEach(star => {
-  star.addEventListener("click", () => {
-    const value = Number(star.dataset.value);
-    document.getElementById("rating-value").value = value;
-
-    document.querySelectorAll("#star-rating span")
-      .forEach(s =>
-        s.classList.toggle("active", Number(s.dataset.value) <= value)
-      );
-  });
-});
 
 document.querySelector("#complete-modal .primary-btn")
   ?.addEventListener("click", () => {
@@ -406,10 +396,51 @@ document.querySelector("#complete-modal .primary-btn")
         .classList.add("hidden");
     });
   });
+ document
+  .getElementById("complete-save-btn")
+  ?.addEventListener("click", () => {
+    const modal = document.getElementById("complete-modal");
+    const bookId = modal.dataset.bookId;
+    if (!bookId) return;
+
+    const state = getState();
+    const book = state.books.find(b => b.id === bookId);
+    if (!book) return;
+
+    book.status = "completed";
+    book.endDate =
+      modal.querySelector("input[type='date']").value || today();
+    book.rating =
+      Number(document.getElementById("rating-value").value) || null;
+
+    saveState(state);
+    renderBooks();
+    initStarRating("star-rating", "rating-value");
+    modal.classList.add("hidden");
+  });
+
+
+export function initStarRating(containerId, inputId) {
+  const container = document.getElementById(containerId);
+  const input = document.getElementById(inputId);
+  if (!container || !input) return;
+
+  const stars = container.querySelectorAll("span");
+
+  stars.forEach(star => {
+    star.onclick = () => {
+      const value = Number(star.dataset.value);
+      input.value = value;
+
+      stars.forEach(s =>
+        s.classList.toggle("active", Number(s.dataset.value) <= value)
+      );
+    };
+  });
+}
+
+
+
+
 
   
-
-
-
-
-

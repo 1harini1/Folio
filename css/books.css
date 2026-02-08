@@ -612,6 +612,14 @@
   margin-top: 6px;
 }
 
+/* Bigger Add Completed button */
+#add-completed-btn {
+  padding: 12px 18px;
+  font-size: 0.90rem;
+  border-radius: 26px;
+}
+
+
 
 
 

@@ -164,6 +164,3 @@ function removeRead(dateStr) {
   delete state.streakDates[dateStr];
   saveState(state);
 }
-
-
-
