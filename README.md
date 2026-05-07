@@ -1,4 +1,4 @@
-# Read Daily 📚
+# ReadDaily 
 
 A minimal web application designed to track your complete reading journey — from books you plan to read, to books you are currently reading, and finally the books you have completed — all in one place.
 
@@ -24,6 +24,9 @@ Read Daily was built to create a lightweight and distraction-free reading tracke
 - CSS
 - JavaScript
 - Netlify (Deployment)
+
+- The application stores book data directly in the browser using Local Storage, allowing users to retain their reading progress even after refreshing or reopening the application.
+
 
 ## Status
 
