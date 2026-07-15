@@ -5,13 +5,11 @@ import { getState, saveState } from "./store.js";
 import { formatDate } from "./utils.js";
 import { openNoteModal } from "./notes.js";
 
-
 let currentDate = new Date();
 
 /* =========================
    INIT
    ========================= */
-
 export function initCalendar() {
   renderCalendar();
   attachMonthControls();
@@ -21,7 +19,6 @@ export function initCalendar() {
 /* =========================
    RENDER CALENDAR
    ========================= */
-
 function renderCalendar() {
   const grid = document.getElementById("calendar-grid");
   const monthLabel = document.getElementById("calendar-month");
@@ -55,31 +52,27 @@ function renderCalendar() {
 
     const dateStr = formatDate(new Date(year, month, day));
     cell.dataset.date = dateStr;
-
     markDayState(cell, dateStr);
 
     cell.addEventListener("click", () => {
-  const todayStr = formatDate(new Date());
-  if (dateStr > todayStr) return; // 🚫 block future dates
+      const todayStr = formatDate(new Date());
+      if (dateStr > todayStr) return; // block future dates
 
-  const state = getState();
-  const alreadyRead = state.streakDates[dateStr];
+      const state = getState();
+      const alreadyRead = state.streakDates[dateStr];
 
-  if (alreadyRead) {
-    removeRead(dateStr);
-    cell.classList.remove("read");
-    updateStreak();
-    return;
-  }
+      if (alreadyRead) {
+        removeRead(dateStr);
+        cell.classList.remove("read");
+        updateStreak();
+        return;
+      }
 
-  toggleRead(dateStr);
-  markDayState(cell, dateStr);
-  updateStreak();
-  openNoteModal(dateStr);
-});
-
-
-
+      toggleRead(dateStr);
+      markDayState(cell, dateStr);
+      updateStreak();
+      openNoteModal(dateStr);
+    });
 
     grid.appendChild(cell);
   }
@@ -88,21 +81,17 @@ function renderCalendar() {
 /* =========================
    DAY STATES
    ========================= */
-
 function markDayState(cell, dateStr) {
   const { streakDates } = getState();
-
   cell.classList.remove("read", "today");
 
   if (streakDates[dateStr]) {
     cell.classList.add("read");
   }
-
   if (dateStr === formatDate(new Date())) {
     cell.classList.add("today");
   }
 }
-
 
 function toggleRead(dateStr) {
   const state = getState();
@@ -110,15 +99,20 @@ function toggleRead(dateStr) {
   saveState(state);
 }
 
+function removeRead(dateStr) {
+  const state = getState();
+  delete state.streakDates[dateStr];
+  saveState(state);
+}
+
 /* =========================
    STREAK CALCULATION
    ========================= */
-
 function updateStreak() {
   const { streakDates } = getState();
   let streak = 0;
-
   let date = new Date();
+
   while (true) {
     const key = formatDate(date);
     if (streakDates[key]) {
@@ -138,29 +132,17 @@ function updateStreak() {
 /* =========================
    MONTH CONTROLS
    ========================= */
-
 function attachMonthControls() {
   const prev = document.getElementById("prev-month");
   const next = document.getElementById("next-month");
 
-  if (prev) {
-    prev.addEventListener("click", () => {
-      currentDate.setMonth(currentDate.getMonth() - 1);
-      renderCalendar();
-    });
-  }
+  prev?.addEventListener("click", () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar();
+  });
 
-  if (next) {
-    next.addEventListener("click", () => {
-      currentDate.setMonth(currentDate.getMonth() + 1);
-      renderCalendar();
-    });
-  }
-}
-
-
-function removeRead(dateStr) {
-  const state = getState();
-  delete state.streakDates[dateStr];
-  saveState(state);
+  next?.addEventListener("click", () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+  });
 }

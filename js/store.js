@@ -6,7 +6,6 @@ const STORAGE_KEY = "readdaily";
 /* =========================
    DEFAULT STATE
    ========================= */
-
 const DEFAULT_STATE = {
   books: [],
   streakDates: {},
@@ -16,7 +15,6 @@ const DEFAULT_STATE = {
 /* =========================
    INIT
    ========================= */
-
 export function initStore() {
   if (!localStorage.getItem(STORAGE_KEY)) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STATE));
@@ -26,7 +24,6 @@ export function initStore() {
 /* =========================
    READ / WRITE
    ========================= */
-
 export function getState() {
   const raw = localStorage.getItem(STORAGE_KEY);
   try {
@@ -43,11 +40,7 @@ export function saveState(state) {
 /* =========================
    CLEAR (OPTIONAL / DEV)
    ========================= */
-
 export function resetStore() {
   localStorage.removeItem(STORAGE_KEY);
   initStore();
 }
-
-
-

@@ -6,11 +6,13 @@ import { initStore, getState, saveState } from "./store.js";
 import { generateId } from "./utils.js";
 import {
   renderBooks,
+  renderToRead,
+  renderCompleted,
   openStartReadingModal,
-  addToRead
+  addToRead,
+  initStarRating,
+  initCompleteModal
 } from "./books.js";
-
-document.addEventListener("stateUpdated", renderBooks);
 
 document.addEventListener("DOMContentLoaded", () => {
   // CORE INIT (DO NOT TOUCH ORDER)
@@ -19,17 +21,30 @@ document.addEventListener("DOMContentLoaded", () => {
   initCalendar();
   renderBooks();
   initNotes();
-  const toReadSearch = document.getElementById("to-read-search");
+  initCompleteModal();
 
+  /* =========================
+     SEARCH — TO READ (LATER PAGE)
+     ========================= */
+  const toReadSearch = document.getElementById("to-read-search");
   toReadSearch?.addEventListener("input", (e) => {
-    const value = e.target.value.toLowerCase();
-    renderToRead(value);
+    renderToRead(e.target.value.toLowerCase());
+  });
+
+  /* =========================
+     SEARCH — FINISHED PAGE
+     (previously this box shared the same id as the Later-page search
+     box, "to-read-search", so getElementById always grabbed the Later
+     one and this box did nothing. Now has its own id: finished-search.)
+     ========================= */
+  const finishedSearch = document.getElementById("finished-search");
+  finishedSearch?.addEventListener("input", (e) => {
+    renderCompleted(e.target.value.toLowerCase());
   });
 
   /* =========================
      ADD BOOK (LATER PAGE)
      ========================= */
-
   const addBookBtn = document.getElementById("add-book-btn");
   const addBookModal = document.getElementById("add-book-modal");
   const closeAddBookBtn = document.getElementById("close-add-book");
@@ -56,7 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!title || !author) return;
 
     addToRead(title, author, cover || null);
-    renderBooks();
 
     document.getElementById("add-book-title").value = "";
     document.getElementById("add-book-author").value = "";
@@ -68,7 +82,6 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =========================
      START NEW BOOK (READING)
      ========================= */
-
   const startNewBookBtn = document.getElementById("start-new-book-btn");
   const startReadingModal = document.getElementById("start-reading-modal");
   const closeStartReadingBtn = document.getElementById("close-start-reading");
@@ -85,76 +98,25 @@ document.addEventListener("DOMContentLoaded", () => {
   cancelStartReadingBtn?.addEventListener("click", () => {
     startReadingModal.classList.add("hidden");
   });
-  // ⭐ Complete Book modal star rating (delegated, safe)
-document.addEventListener("click", (e) => {
-  const star = e.target.closest("#complete-modal .star-rating span");
-  if (!star) return;
 
-  const modal = document.getElementById("complete-modal");
-  if (modal.classList.contains("hidden")) return;
-
-  const value = Number(star.dataset.value);
-  const input = modal.querySelector("#rating-value");
-  const stars = modal.querySelectorAll(".star-rating span");
-
-  input.value = value;
-
-  stars.forEach(s =>
-    s.classList.toggle("active", Number(s.dataset.value) <= value)
-  );
-});
-// ⭐ Capture-phase star click handler (cannot be blocked)
-document.addEventListener(
-  "click",
-  (e) => {
-    const star = e.target.closest("#complete-modal .star-rating span");
-    if (!star) return;
-
-    const modal = document.getElementById("complete-modal");
-    if (modal.classList.contains("hidden")) return;
-
-    const value = Number(star.dataset.value);
-    const input = modal.querySelector("#rating-value");
-    const stars = modal.querySelectorAll(".star-rating span");
-
-    input.value = value;
-
-    stars.forEach((s) =>
-      s.classList.toggle("active", Number(s.dataset.value) <= value)
-    );
-  },
-  true // 👈 CAPTURE PHASE (THIS IS THE KEY)
-);
-
-
-});
   /* =========================
      ADD COMPLETED BOOK (FINISHED PAGE)
+     (previously this whole block sat OUTSIDE the DOMContentLoaded
+     callback because of a misplaced `import` statement and an early
+     closing brace — meaning it ran at module-evaluation time instead
+     of after the DOM was ready, and duplicated save/star logic that
+     now lives centrally in books.js)
      ========================= */
+  const addCompletedBtn = document.getElementById("add-completed-btn");
+  const addCompletedModal = document.getElementById("add-completed-modal");
+  const closeAddCompleted = document.getElementById("close-add-completed");
+  const cancelAddCompleted = document.getElementById("cancel-add-completed");
+  const saveAddCompleted = document.getElementById("save-add-completed");
 
-  const addCompletedBtn =
-    document.getElementById("add-completed-btn");
-  const addCompletedModal =
-    document.getElementById("add-completed-modal");
-    
-
-
-  const closeAddCompleted =
-    document.getElementById("close-add-completed");
-  const cancelAddCompleted =
-    document.getElementById("cancel-add-completed");
-
-    
-
-  import { initStarRating } from "./books.js";
-
-addCompletedBtn?.addEventListener("click", () => {
-  addCompletedModal.classList.remove("hidden");
-
-  // ⭐ INITIALIZE STARS FOR ADD COMPLETED MODAL
-  initStarRating("completed-star-rating", "completed-rating");
-});
-
+  addCompletedBtn?.addEventListener("click", () => {
+    addCompletedModal.classList.remove("hidden");
+    initStarRating("completed-star-rating", "completed-rating", 0);
+  });
 
   closeAddCompleted?.addEventListener("click", () => {
     addCompletedModal.classList.add("hidden");
@@ -164,43 +126,44 @@ addCompletedBtn?.addEventListener("click", () => {
     addCompletedModal.classList.add("hidden");
   });
 
-// ✅ SAVE — Add Completed Book
-const saveAddCompleted =
-  document.getElementById("save-add-completed");
+  saveAddCompleted?.addEventListener("click", () => {
+    const title = document.getElementById("completed-title").value.trim();
+    const author = document.getElementById("completed-author").value.trim();
 
-saveAddCompleted?.addEventListener("click", () => {
+    if (!title || !author) return;
 
-  const title = document.getElementById("completed-title").value.trim();
-  const author = document.getElementById("completed-author").value.trim();
+    const state = getState();
 
-  if (!title || !author) return;
+    state.books.push({
+      id: generateId(),
+      title,
+      author,
+      cover: document.getElementById("completed-cover").value.trim() || null,
+      status: "completed",
+      startDate: document.getElementById("completed-start").value || null,
+      endDate: document.getElementById("completed-end").value || null,
+      rating: Number(document.getElementById("completed-rating").value) || null
+    });
 
-  const state = getState();
+    saveState(state);
+    renderBooks();
 
-  state.books.push({
-    id: generateId(),
-    title,
-    author,
-    cover: document.getElementById("completed-cover").value.trim() || null,
-    status: "completed",
-    startDate: document.getElementById("completed-start").value || null,
-    endDate: document.getElementById("completed-end").value || null,
-    rating: Number(
-      document.getElementById("completed-rating").value
-    ) || null
+    // Reset the form for next time
+    document.getElementById("completed-title").value = "";
+    document.getElementById("completed-author").value = "";
+    document.getElementById("completed-cover").value = "";
+    document.getElementById("completed-start").value = "";
+    document.getElementById("completed-end").value = "";
+    document.getElementById("completed-notes").value = "";
+    document.getElementById("completed-rating").value = "";
+
+    addCompletedModal.classList.add("hidden");
   });
-
-  saveState(state);
-  renderBooks();
-
-  addCompletedModal.classList.add("hidden");
 });
-
 
 /* =========================
    VIEW SWITCHING
    ========================= */
-
 function initNavigation() {
   const navButtons = document.querySelectorAll(".nav-link");
   const views = document.querySelectorAll(".view");
@@ -220,4 +183,3 @@ function initNavigation() {
     });
   });
 }
-
