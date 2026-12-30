@@ -1,4 +1,4 @@
-# ReadDaily 
+# Folio
 
 A minimal web application designed to track your complete reading journey — from books you plan to read, to books you are currently reading, and finally the books you have completed — all in one place.
 
