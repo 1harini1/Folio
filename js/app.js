@@ -69,8 +69,8 @@ function renderReading() {
           ${titleAndAuthor(b)}
           <div class="book-meta">Started: ${escapeHTML(b.startDate || "—")}</div>
           <div class="book-actions">
-            <button class="primary-btn small-btn complete-btn">✓ Completed</button>
-            <button class="outline-btn small-btn delete-btn">✕ Remove</button>
+            <button class="primary-btn small-btn complete-btn">Completed</button>
+            <button class="outline-btn small-btn delete-btn">Remove</button>
           </div>
         </div>
       </div>`,

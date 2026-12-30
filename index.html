@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 </head>
 
@@ -18,9 +18,13 @@
   <!-- HEADER -->
   <header class="top-bar">
    <div class="logo">
-  <img src="assets/logo.png" alt="logo" class="logo-icon" />
-  <span class="logo-text">ReadDaily</span>
+  <img src="assets/logo.png" alt="ReadDaily" class="logo-icon" />
 </div>
+
+    <div class="reading-stats">
+      <div class="stat">Current Streak: <span id="streak-count">0</span></div>
+      <div class="stat">Books Read: <span id="year-count">0</span></div>
+    </div>
 
     <nav class="top-nav">
       <button class="nav-link active" data-view="reading-view">Reading</button>
@@ -34,17 +38,7 @@
 
     <!-- ================= READING VIEW ================= -->
     <section id="reading-view" class="view active">
-
-      <!-- STATS -->
-      <div class="reading-stats">
-        <div class="stat">
-          🌱 <span id="streak-count">0</span> 
-        </div>
-        <div class="stat">
-         📖 <span id="year-count">0</span>
-
-        </div>
-      </div>
+      
 
       <!-- CALENDAR CARD -->
       <section class="card calendar-card">
@@ -231,11 +225,13 @@
 
     <!-- Book preview -->
     <div class="book-preview">
-      <img
-       id="complete-book-cover"
-        class="book-cover-img"
-        alt="Book cover"
-      />
+      <div class="book-cover-frame">
+        <img
+         id="complete-book-cover"
+          class="book-cover-img"
+          alt="Book cover"
+        />
+      </div>
 
       <div>
        <h4 id="complete-book-title"></h4>
