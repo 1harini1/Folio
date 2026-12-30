@@ -12,7 +12,7 @@ A minimal web application designed to track your complete reading journey — fr
 
 ## Live Demo
 
-🔗 https://read-daily.netlify.app/
+https://usefolio.netlify.app/
 
 ## Purpose
 
