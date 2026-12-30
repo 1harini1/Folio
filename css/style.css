@@ -408,7 +408,7 @@ h1, h2, h3, h4,
   padding: 0 18px;
   font-size: 1.05rem;
 }
-.calendar-card { max-width: 540px; padding: 20px 26px; }
+.calendar-card { max-width: 540px; margin: 16px auto 0; padding: 20px 26px; }
 .calendar-card h2 { font-size: 1.8rem; }
 .calendar-day { height: 32px; }
 .stat-card { padding: 8px 18px; }
